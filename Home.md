@@ -4,4 +4,4 @@ This wiki has the purpose to assist students on the activities of the Languages 
 
 ## Content
 
-Languages and Grammars
+[Formal Languages](https://github.com/jpzm/class-languages/wiki/Formal-Languages) - an overview of the theory of formal languages, grammars and machines.
