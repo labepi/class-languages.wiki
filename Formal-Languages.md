@@ -34,3 +34,20 @@ The set of non-terminal symbols is denoted by $\text{N}$.
 The set of terminal symbols is denoted by $\Sigma$.
 The set of production rules is denoted by $\text{P}$ and the start symbol is denoted by $\text{S}$.
 Using this notation we may define a formal regular grammar $\left< \text{N}, \Sigma, \text{P}, \text{S} \right>$, where the production rules in $\text{P}$ should be of the form mentioned earlier.
+
+```c
+struct afd
+{
+    unsigned int n;
+    unsigned int **transitions;
+};
+
+struct line
+{
+    char symbol;
+    unsigned int next_state;
+    struct line *next;
+};
+
+char match(char *string, int s, int f, struct afd *t);
+```
