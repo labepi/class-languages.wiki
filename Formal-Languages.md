@@ -39,7 +39,7 @@ Using this notation we may define a formal regular grammar $\left< \text{N}, \Si
 struct afd
 {
     unsigned int n;
-    unsigned int **transitions;
+    struct line **transitions;
 };
 
 struct line
