@@ -39,15 +39,15 @@ Using this notation we may define a formal regular grammar $\left< \text{N}, \Si
 struct afd
 {
     unsigned int n;
-    struct line **transitions;
+    struct node **transitions;
 };
 
-struct line
+struct node
 {
     char symbol;
-    unsigned int next_state;
-    struct line *next;
+    unsigned int state;
+    struct node *next;
 };
 
-char match(char *string, int s, int f, struct afd *t);
+char match(char *string, struct afd *t);
 ```
