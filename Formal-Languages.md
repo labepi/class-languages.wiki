@@ -36,7 +36,7 @@ The set of production rules is denoted by $\text{P}$ and the start symbol is den
 Using this notation we may define a formal regular grammar $\left< \text{N}, \Sigma, \text{P}, \text{S} \right>$, where the production rules in $\text{P}$ should be of the form mentioned earlier.
 
 ```c
-struct afd
+struct dfa
 {
     unsigned int n;
     struct node **transitions;
@@ -49,5 +49,5 @@ struct node
     struct node *next;
 };
 
-char match(char *string, struct afd *t);
+char match(char *string, struct dfa *t);
 ```
