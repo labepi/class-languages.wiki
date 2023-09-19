@@ -51,3 +51,31 @@ struct node
 
 char match(char *string, struct dfa *t);
 ```
+
+## Context Free Languages
+
+A context free grammar is production allows the following type of production rule:
+  1. $A \rightarrow w$
+
+where $A$ stands for a non-terminal symbol and $w$ is string of terminals and non-terminal symbols.
+The set of non-terminal symbols is denoted by $\text{N}$.
+The set of terminal symbols is denoted by $\Sigma$.
+The set of production rules is denoted by $\text{P}$ and the start symbol is denoted by $\text{S}$.
+Using this notation we may define a formal regular grammar $\left< \text{N}, \Sigma, \text{P}, \text{S} \right>$, where the production rules in $\text{P}$ should be of the form mentioned earlier.
+
+```c
+struct dpa
+{
+    unsigned int n;
+    struct node **transitions;
+};
+
+struct node
+{
+    char symbol;
+    unsigned int state;
+    struct node *next;
+};
+
+char match(char *string, struct dfa *t);
+```
