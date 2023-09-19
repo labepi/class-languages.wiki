@@ -67,6 +67,7 @@ Using this notation we may define a formal regular grammar $\left< \text{N}, \Si
 struct dpa
 {
     unsigned int n;
+    struct node *stack;
     struct node **transitions;
 };
 
