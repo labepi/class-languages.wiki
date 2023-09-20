@@ -64,6 +64,8 @@ flowchart LR
 struct dfa
 {
     unsigned int n;
+    unsigned int start;
+    unsigned int final;
     struct node **transitions;
 };
 
@@ -137,6 +139,8 @@ flowchart LR
 struct dpa
 {
     unsigned int n;
+    unsigned int start;
+    struct node *final;
     struct node *stack;
     struct transition **transitions;
 };
