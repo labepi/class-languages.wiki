@@ -43,11 +43,19 @@ Using this notation we may define a formal regular grammar $\left< \text{N}, \Si
   4. ``D`` $\rightarrow$ ``0`` | ``1`` | ``2`` | $\dots$ | ``9``
 
 ```mermaid
-  flowchart LR
-      S0((0)) -- D --> S1(((1)))
-      S1 -- B --> S2((2))
-      S2 -- D --> S1
-      S1 -- D --> S1
+flowchart LR
+  SS
+  S0((0))
+  S1(((1)))
+  S2((2))
+  SS --> S0
+  S0 -- D --> S1
+  S1 -- B --> S2
+  S2 -- D --> S1
+  S1 -- D --> S1
+
+style SS fill:#fff,stroke:#fff,color:#fff
+style S1 fill:#8f8,stroke:#000
 ```
 
 ### Implementation
