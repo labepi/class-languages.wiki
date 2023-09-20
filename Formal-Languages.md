@@ -37,7 +37,7 @@ Using this notation we may define a formal regular grammar $\left< \text{N}, \Si
 
 ### Example
 
-  1. ``S`` $\rightarrow$ ``N`` ``B`` ``S``
+  1. ``S`` $\rightarrow$ ``N`` ``B`` ``S`` | ``N``
   2. ``N`` $\rightarrow$ ``D`` ``N`` | ``D``
   3. ``B`` $\rightarrow$ ``+`` | ``-`` | ``*`` | ``/``
   4. ``D`` $\rightarrow$ ``0`` | ``1`` | ``2`` | $\dots$ | ``9``
@@ -47,14 +47,15 @@ flowchart LR
   S0((0))
   S1(((1)))
   S2((2))
+
   S0 -- D --> S1
   S1 -- B --> S2
   S2 -- D --> S1
   S1 -- D --> S1
 
-style S0 fill:#aaa,stroke:#000
-style S1 fill:#8f8,stroke:#000
-style S2 fill:#fff,stroke:#000
+  style S0 fill:#aaa,stroke:#000
+  style S1 fill:#8f8,stroke:#000
+  style S2 fill:#fff,stroke:#000
 ```
 
 ### Implementation
@@ -89,7 +90,7 @@ Using this notation we may define a formal regular grammar $\left< \text{N}, \Si
 
 ### Example
 
-  1. ``S`` $\rightarrow$ ``(`` ``S`` ``B`` ``S`` ``)``
+  1. ``S`` $\rightarrow$ ``(`` ``S`` ``B`` ``S`` ``)`` | ``N``
   2. ``N`` $\rightarrow$ ``D`` ``N`` | ``D``
   3. ``B`` $\rightarrow$ ``+`` | ``-`` | ``*`` | ``/``
   4. ``D`` $\rightarrow$ ``0`` | ``1`` | ``2`` | $\dots$ | ``9``
@@ -97,22 +98,37 @@ Using this notation we may define a formal regular grammar $\left< \text{N}, \Si
 ```mermaid
 flowchart LR
   S0((0))
-  S1((1))
+  S1(((1)))
   S2((2))
   S3((3))
   S4((4))
   S5((5))
-  S6(((6)))
-  S0 -- "(,$:a" --> S1
-  S1 -- B --> S2
-  S2 -- D --> S3
-  S3 -- D --> S4
-  S4 -- D --> S5
-  S5 -- D --> S6
+  S6((6))
+  S7(((7)))
 
-style S0 fill:#aaa,stroke:#000
-style S6 fill:#8f8,stroke:#000
-style S1 fill:#fff,stroke:#000
+  S0 -- "D,$:$" --> S1
+  S1 -- "D,$:$" --> S1
+  S0 -- "(,$:a" --> S2
+  S2 -- "(,a:aa" --> S2
+  S2 -- "D,a:a" --> S3
+  S3 -- "D,a:a" --> S3
+  S3 -- "B,a:a" --> S4
+  S4 -- "(,a:aa" --> S2
+  S4 -- "D,a:a" --> S5
+  S5 -- "D,a:a" --> S5
+  S5 -- "),a:$" --> S6
+  S6 -- "B,a:a" --> S4
+  S6 -- "),a:$" --> S6
+  S6 -- "$,$:$" --> S7
+
+  style S0 fill:#aaa,stroke:#000
+  style S7 fill:#8f8,stroke:#000
+  style S1 fill:#8f8,stroke:#000
+  style S2 fill:#fff,stroke:#000
+  style S3 fill:#fff,stroke:#000
+  style S4 fill:#fff,stroke:#000
+  style S5 fill:#fff,stroke:#000
+  style S6 fill:#fff,stroke:#000
 ```
 
 ### Implementation
@@ -135,8 +151,7 @@ struct transition
 {
     char input_symbol;
     char stack_symbol;
-    char stack_action;
-    char stack_newtop;
+    char* stack_newtop;
     unsigned int state;
     struct node *next;
 };
