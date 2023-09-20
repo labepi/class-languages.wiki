@@ -37,25 +37,24 @@ Using this notation we may define a formal regular grammar $\left< \text{N}, \Si
 
 ### Example
 
-  1. ``S`` $\rightarrow$ ``NBS``
-  2. ``N`` $\rightarrow$ ``DN`` | ``D``
+  1. ``S`` $\rightarrow$ ``N`` ``B`` ``S``
+  2. ``N`` $\rightarrow$ ``D`` ``N`` | ``D``
   3. ``B`` $\rightarrow$ ``+`` | ``-`` | ``*`` | ``/``
   4. ``D`` $\rightarrow$ ``0`` | ``1`` | ``2`` | $\dots$ | ``9``
 
 ```mermaid
 flowchart LR
-  SS
   S0((0))
   S1(((1)))
   S2((2))
-  SS --> S0
   S0 -- D --> S1
   S1 -- B --> S2
   S2 -- D --> S1
   S1 -- D --> S1
 
-style SS fill:#fff,stroke:#fff,color:#fff
+style S0 fill:#aaa,stroke:#000
 style S1 fill:#8f8,stroke:#000
+style S2 fill:#fff,stroke:#000
 ```
 
 ### Implementation
@@ -80,13 +79,43 @@ char match(char *string, struct dfa *t);
 ## Context Free Languages
 
 A context free grammar is production allows the following type of production rule:
-  1. $A \rightarrow w$
+  1. ``A`` $\rightarrow$ ``w``
 
-where $A$ stands for a non-terminal symbol and $w$ is string of terminals and non-terminal symbols.
+where ``A`` stands for a non-terminal symbol and ``w`` is string of terminals and non-terminal symbols.
 The set of non-terminal symbols is denoted by $\text{N}$.
 The set of terminal symbols is denoted by $\Sigma$.
 The set of production rules is denoted by $\text{P}$ and the start symbol is denoted by $\text{S}$.
 Using this notation we may define a formal regular grammar $\left< \text{N}, \Sigma, \text{P}, \text{S} \right>$, where the production rules in $\text{P}$ should be of the form mentioned earlier.
+
+### Example
+
+  1. ``S`` $\rightarrow$ ``(`` ``S`` ``B`` ``S`` ``)``
+  2. ``N`` $\rightarrow$ ``D`` ``N`` | ``D``
+  3. ``B`` $\rightarrow$ ``+`` | ``-`` | ``*`` | ``/``
+  4. ``D`` $\rightarrow$ ``0`` | ``1`` | ``2`` | $\dots$ | ``9``
+
+```mermaid
+flowchart LR
+  S0((0))
+  S1((1))
+  S2((2))
+  S3((3))
+  S4((4))
+  S5((5))
+  S6(((6)))
+  S0 -- "(,$:a" --> S1
+  S1 -- B --> S2
+  S2 -- D --> S3
+  S3 -- D --> S4
+  S4 -- D --> S5
+  S5 -- D --> S6
+
+style S0 fill:#aaa,stroke:#000
+style S6 fill:#8f8,stroke:#000
+style S1 fill:#fff,stroke:#000
+```
+
+### Implementation
 
 ```c
 struct dpa
