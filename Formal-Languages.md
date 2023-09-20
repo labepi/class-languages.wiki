@@ -87,5 +87,5 @@ struct transition
     struct node *next;
 };
 
-char match(char *string, struct dfa *t);
+char match(char *string, struct dpa *t);
 ```
