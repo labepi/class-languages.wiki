@@ -26,14 +26,31 @@ Regular grammars have the two general restrictions:
 
 A regular grammar is either right regular or left regular.
 Right regular grammars definitions allow the following types of productions rules:
-  1. $A \rightarrow a$
-  2. $A \rightarrow aB$
+  1. ``A`` $\rightarrow$ ``a``
+  2. ``A`` $\rightarrow$ ``aB``
 
-where $A$ and $B$ stands for a non-terminal symbols and $a$ is a terminal symbol.
+where ``A`` and ``B`` stands for a non-terminal symbols and ``a`` is a terminal symbol.
 The set of non-terminal symbols is denoted by $\text{N}$.
 The set of terminal symbols is denoted by $\Sigma$.
 The set of production rules is denoted by $\text{P}$ and the start symbol is denoted by $\text{S}$.
 Using this notation we may define a formal regular grammar $\left< \text{N}, \Sigma, \text{P}, \text{S} \right>$, where the production rules in $\text{P}$ should be of the form mentioned earlier.
+
+### Example
+
+  1. ``S`` $\rightarrow$ ``NBS``
+  2. ``N`` $\rightarrow$ ``DN`` | ``D``
+  3. ``B`` $\rightarrow$ ``+`` | ``-`` | ``*`` | ``/``
+  4. ``D`` $\rightarrow$ ``0`` | ``1`` | ``2`` | $\dots$ | ``9``
+
+```mermaid
+  flowchart LR
+      S0((0)) -- D --> S1(((1)))
+      S1 -- B --> S2((2))
+      S2 -- D --> S1
+      S1 -- D --> S1
+```
+
+### Implementation
 
 ```c
 struct dfa
