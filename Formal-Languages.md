@@ -68,12 +68,21 @@ struct dpa
 {
     unsigned int n;
     struct node *stack;
-    struct node **transitions;
+    struct transition **transitions;
 };
 
 struct node
 {
     char symbol;
+    struct node *next;
+};
+
+struct transition
+{
+    char input_symbol;
+    char stack_symbol;
+    char stack_action;
+    char stack_newtop;
     unsigned int state;
     struct node *next;
 };
