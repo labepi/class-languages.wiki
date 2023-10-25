@@ -113,7 +113,7 @@ Como a tabela verdade de $(P \rightarrow Q)$ é igual a $(\neg Q \rightarrow \ne
 Dessa forma, é possível realizar uma consulta para, com base no fatos, provar a culpabilidade e a inocência.
 
 ```console
-term@ai$ swipl -q party.pl 
+term@languages$ swipl -q party.pl 
 ?- stole(X, money).
 X = david.
 
@@ -153,7 +153,7 @@ factorial(N, R) :- >(N, 0),
 Com base no programa pode-se verificar o resultado das seguintes consultas.
 
 ```console
-term@ai$ swipl -q factorial.pl
+term@laguages$ swipl -q factorial.pl
 ?- factorial(0, R).
 R = 1 .
 
@@ -165,6 +165,22 @@ R = 120 .
 
 ## Functional Programming
 
-```lisp
-()
+```console
+term@laguages$ clisp -q
+[1]> (set 'code '(+ 1 2))
+(+ 1 2)
+[2]> (set 'new_code (cons '- (cdr code)))
+(- 1 2)
+[3]> (eval code)
+3
+[4]> (eval new_code)
+-1
+```
+
+```common-lisp
+(set 'code '(+ 1 2))
+(set 'new_code (cons '- (cdr code)))
+(write (eval code))
+(terpri)
+(write (eval new_code))
 ```
