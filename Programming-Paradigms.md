@@ -7,9 +7,9 @@
 
 ## Language Evaluation Criteria
 
-Readability
-Writability
-Reliability
+  * Readability
+  * Writability
+  * Reliability
 
 ## Logic Programming
 
