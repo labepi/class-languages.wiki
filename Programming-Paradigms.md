@@ -1,5 +1,16 @@
 # Introduction
 
+  * Imperativa: ;
+  * Funcional: ;
+  * Lógica: ;
+  * Orientada a Objetos: .
+
+## Language Evaluation Criteria
+
+Readability
+Writability
+Reliability
+
 ## Logic Programming
 
 Prolog usa as três cláusulas de Horn apresentadas como elementos de linguagem para construção de programas.
