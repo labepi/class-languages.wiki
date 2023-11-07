@@ -8,8 +8,19 @@
 ## Language Evaluation Criteria
 
   * Readability
+    - Simplicity
+    - Orthogonality
+    - Data types
+    - Syntax design
+
   * Writability
+    - Support for abstraction
+    - Expressivity
+
   * Reliability
+    - Type checking
+    - Exception handling
+    - Restricted aliasing
 
 ## Logic Programming
 
@@ -195,3 +206,7 @@ term@laguages$ clisp -q
 (terpri)
 (write (eval new_code))
 ```
+
+# References
+
+[1] Sebesta, Robert W. Concepts of programming languages. Pearson Education, Inc, 2012.
