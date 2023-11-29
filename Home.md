@@ -5,7 +5,8 @@ This wiki has the purpose to assist students on the activities of the Languages 
 ## Content
 
 [Formal Languages](https://github.com/labepi/class-languages/wiki/Formal-Languages) - an overview of the theory of formal languages, grammars and machines.  
-[Programming Paradigms](https://github.com/labepi/class-languages/wiki/Programming-Paradigms) - an overview of programming language paradigms.
+[Programming Paradigms](https://github.com/labepi/class-languages/wiki/Programming-Paradigms) - an overview of programming language paradigms.  
+[Compiler Construction](https://github.com/labepi/class-languages/wiki/Compiler-Construction) - an overview of compiler construction.
 
 ## Projects
 
