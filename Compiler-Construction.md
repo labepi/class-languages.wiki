@@ -16,7 +16,9 @@ flowchart LR
     parser --> bottom-up
 
     top-down --> RD
-    top-down --> LL1["LL(1)"]
+    top-down --> LL
+
+    LL --> LL1["LL(1)"]
 
     bottom-up --> LR
     bottom-up --> OP
@@ -26,6 +28,11 @@ flowchart LR
     LR --> LALR1["LALR(1)"]
     LR --> CLR1["CLR(1)"]
 ```
+
+  * Recursive descent (RD): ;
+  * Left-to-right, leftmost derivation (LL): ;
+  * Left-to-right, rightmost derivation (LR): ;
+  * Operator Precedence (OP): .
 
 ## Hand-written
 
