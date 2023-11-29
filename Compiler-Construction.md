@@ -5,8 +5,10 @@ O processo de construção de compiladores envolve a criação de um _software_,
 Dado um programa escrito na linaguem definida, o _parser_ deve ser capaz de construir uma estrutura de dados, normalmente uma árvore sintática ou alguma outra estrutura hirárquica, enquanto verifica se a sintáxe do programa está correta.
 Eles podem ser definidos em dois grupos:
 
-    1. top-down: ;
-    2. bottom-up: .
+  * Top down: ;
+  * Bottom up: .
+
+Classificação dos tipos clássicos de parsers.
 
 ```mermaid
 flowchart LR
