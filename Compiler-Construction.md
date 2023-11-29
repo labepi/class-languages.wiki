@@ -37,3 +37,31 @@ flowchart LR
 ## Hand-written
 
 ## Tools
+
+### Flex
+
+```lex
+%{ 
+#include<stdio.h> 
+#include<string.h> 
+%} 
+  
+%% 
+\+ {printf(" add ");}
+
+- {printf(" sub ");}
+
+([0-9])* {printf(" num ");}
+
+[a-z]([a-z0-9])* {printf(" id ");}
+%% 
+  
+int yywrap(void){} 
+  
+int main() 
+{    
+    yylex(); 
+  
+    return 0; 
+} 
+```
