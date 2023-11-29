@@ -1,9 +1,11 @@
 # Introduction
 
-  * Imperativa: ;
-  * Funcional: ;
-  * Lógica: ;
-  * Orientada a Objetos: .
+  * Imperativa: 
+    * Procedural: ;
+    * Orientada a objetos: .
+  * Declarativa: 
+    * Funcional: ;
+    * Lógica: .
 
 ## Language Evaluation Criteria
 
@@ -21,6 +23,10 @@
     - Type checking
     - Exception handling
     - Restricted aliasing
+
+## Procedural Programming
+
+## Object Oriented Programming
 
 ## Logic Programming
 
@@ -198,6 +204,8 @@ term@laguages$ clisp -q
 [4]> (eval new_code)
 -1
 ```
+
+### Modifying code
 
 ```common-lisp
 (set 'code '(+ 1 2))
