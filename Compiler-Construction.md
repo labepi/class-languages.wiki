@@ -18,6 +18,7 @@ flowchart LR
     top-down --> RD
     top-down --> LL
 
+    RD --> PEG
     LL --> LL1["LL(1)"]
 
     bottom-up --> LR
