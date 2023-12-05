@@ -191,3 +191,53 @@ guarda o falor de retorno do último programa executado.
 > **NOTA** - Como exercício, pode-se verificar que ao alterar a instrução
 > `mov rdi, 0` para, por exemplo, `mov rdi, 1` o valor de retorno verificado
 > pelo comando `echo $?` passa a ser `1`.
+
+```nasm
+            global _start           ; ponteiro de entrada padrao
+
+; -----------------------------------------------------------------------------
+            section .text           ; segmento de texto
+
+_start:
+            xor rax, rax
+            xor rcx, rcx
+            mov al, [var_a]
+            mov cl, [var_b]
+            cmp al, cl
+            je equal
+
+print:      mov rax, 1              ; system call for write
+            mov rdi, 1              ; file handle 1 is stdout
+            mov rsi, message_a      ; address of string to output
+            mov rdx, 7              ; number of bytes
+            syscall                 ; chamada de sistema
+
+equal:      mov rax, 1              ; system call for write
+            mov rdi, 1              ; file handle 1 is stdout
+            mov rsi, message_b      ; address of string to output
+            mov rdx, 9              ; number of bytes
+            syscall                 ; chamada de sistema
+
+            mov al, [var_a]
+            sub al, 1
+            mov [var_a], al
+            cmp al, 0
+            jg _start              ; while true
+
+exit:       mov rax, 60             ; rax <- exit syscall number
+            mov rdi, 0              ; exit 1o parametro (0)
+            syscall                 ; chamada de sistema
+
+; -----------------------------------------------------------------------------
+            section .data           ; segmento de dados
+var_a:      db  3                   ; 
+var_b:      db  3                   ; 
+message_b:  db  " equal ", 10       ; note the newline at the end
+message_a:  db  " not "             ; note the newline at the end
+
+; -----------------------------------------------------------------------------
+            section .bss            ; segmento de blocos
+buffer:     resb    64              ; reserve 64 bytes
+result:     resw    1               ; reserve a word
+vector:     resq    10              ; array of ten reals
+```
