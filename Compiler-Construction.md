@@ -43,6 +43,18 @@ flowchart LR
 
 ### Flex
 
+```
+%{
+// prologue
+%}
+
+%%
+// lexical rules
+%%
+
+// epilogue
+```
+
 ```lex
 %{ 
 #include<stdio.h> 
@@ -71,6 +83,19 @@ int main()
 
 # Syntactical Analysis
 
+```
+%{
+// prologue
+%}
+
+// bison declarations
+
+%%
+// grammar rules
+%%
+
+// epilogue
+```
 
 # Semantic Analysis
 
