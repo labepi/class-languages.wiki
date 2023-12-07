@@ -41,7 +41,7 @@ flowchart LR
 
 # Lexical Analisys 
 
-### Flex
+## Flex
 
 ```
 %{
