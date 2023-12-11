@@ -85,6 +85,8 @@ int main()
 
 ## Bison
 
+[Manual](https://www.gnu.org/software/bison/manual/).
+
 ```
 %{
 // prologue
